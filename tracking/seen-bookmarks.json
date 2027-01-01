@@ -1,5 +1,13 @@
 {
-  "proposed": [],
+  "proposed": [
+    {
+      "id": "2138338264503189735",
+      "title": "Promptfoo — prompt juicer + automated prompt scoring (from 'juicer bot' thread)",
+      "url": "https://x.com/i/status/2138338264503189735",
+      "slug": "prompt-juicer",
+      "date": "2027-01-01"
+    }
+  ],
   "approved": [
     {
       "id": "2116593247854453244",
