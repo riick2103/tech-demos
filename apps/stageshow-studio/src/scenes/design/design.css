@@ -1,0 +1,706 @@
+/* The design scene: layers, canvas and the properties panel in one app
+   window. Metrics follow the Stageshow `figma` gold example; chrome colors
+   come from the kit's tokens so every look restyles it. Artboards stay white
+   in every theme, the way a design tool's canvas keeps white artboards, so
+   their inks are pinned to light values. */
+
+.dg .ss-stage {
+  overflow: hidden;
+  background: var(--ss-well);
+  font-family: var(--ss-font);
+}
+
+.dg-window {
+  position: absolute;
+  left: 40px;
+  top: 40px;
+  width: 780px;
+  height: 540px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+/* Narrow, the window keeps its size and runs off the left, so it draws at
+   true scale; the canvas takes the crop, the panel stays whole */
+.dg-window[data-layout='compact'] {
+  left: -58px;
+  top: 20px;
+  width: 400px;
+  height: 500px;
+}
+
+.dg-icon {
+  flex-shrink: 0;
+  color: var(--ss-icon);
+}
+
+/* ---- Toolbar ---- */
+
+.dg-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 14px;
+}
+
+.dg-mark {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-right: 10px;
+  border-radius: 5px;
+  background: var(--ss-text-strong);
+  color: var(--ss-surface);
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1;
+}
+
+.dg-tool {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--ss-icon);
+}
+
+.dg-tool[data-active] {
+  background: var(--ss-accent);
+  color: #fff;
+}
+
+.dg-share-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 2px;
+}
+
+.dg-share {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 11px;
+  border-radius: 6px;
+  background: var(--ss-accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+/* ---- Body ---- */
+
+.dg-body {
+  display: flex;
+  height: 100%;
+}
+
+.dg-layers,
+.dg-props {
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--ss-surface);
+}
+
+.dg-layers {
+  width: 184px;
+  border-right: 1px solid var(--ss-line);
+}
+
+.dg-props {
+  width: 224px;
+  border-left: 1px solid var(--ss-line);
+}
+
+.dg-window[data-layout='compact'] .dg-props {
+  width: 196px;
+}
+
+/* ---- Layers ---- */
+
+.dg-file {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 14px 14px 12px;
+}
+
+.dg-file-name {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ss-text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 156px;
+}
+
+.dg-tabs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 34px;
+  padding: 0 14px;
+  border-top: 1px solid var(--ss-line);
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.dg-tree {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 6px;
+}
+
+.dg-layer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding-right: 8px;
+  border-radius: 5px;
+  transition: background 0.15s ease;
+}
+
+.dg-layer[data-parent] {
+  background: color-mix(in srgb, var(--ss-accent) 6%, transparent);
+}
+
+.dg-layer[data-selected] {
+  background: color-mix(in srgb, var(--ss-accent) 16%, transparent);
+}
+
+.dg-layer-name {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ss-text-strong);
+}
+
+.dg-layer[data-selected] .dg-icon {
+  color: var(--ss-accent-text);
+}
+
+/* ---- Canvas ---- */
+
+.dg-canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--ss-well);
+}
+
+.dg-frames {
+  position: absolute;
+  left: 24px;
+  top: 34px;
+}
+
+.dg-window[data-layout='compact'] .dg-frames {
+  left: 78px;
+}
+
+.dg-frame-wrap {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.dg-frame-label {
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--ss-text);
+}
+
+.dg-frame-label-bar {
+  margin: 3px 0 2px;
+}
+
+/* A white artboard in every theme, so its inks are pinned light */
+.dg-frame {
+  position: relative;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --ss-ink-1: rgba(0, 0, 0, 0.04);
+  --ss-ink-2: rgba(0, 0, 0, 0.06);
+  --ss-ink-3: rgba(0, 0, 0, 0.09);
+  --ss-ink-4: rgba(0, 0, 0, 0.13);
+  --ss-ink-5: rgba(0, 0, 0, 0.2);
+  color-scheme: light;
+}
+
+.dg-desktop {
+  left: 0;
+  top: 0;
+}
+
+.dg-desktop .dg-frame {
+  display: flex;
+  flex-direction: column;
+  width: 256px;
+  height: 196px;
+  padding: 14px 16px;
+}
+
+.dg-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dg-nav-links {
+  display: flex;
+  gap: 10px;
+  margin: 0 auto;
+}
+
+.dg-hero {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.dg-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.dg-headline {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 132px;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #111;
+}
+
+.dg-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.dg-buttons {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.dg-cta {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 22px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.dg-cta[data-dragging],
+.dg-swatch[data-dragging] {
+  transition: none;
+}
+
+.dg-cta-label {
+  width: 34px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.dg-hero-art {
+  position: relative;
+  width: 76px;
+  height: 84px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.dg-art-sun {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.09);
+}
+
+.dg-art-hill {
+  position: absolute;
+  left: -20px;
+  bottom: -40px;
+  width: 110px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.09);
+}
+
+.dg-logos {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0 6px;
+}
+
+.dg-mobile {
+  left: 284px;
+  top: 0;
+}
+
+.dg-mobile .dg-frame {
+  display: flex;
+  flex-direction: column;
+  width: 108px;
+  height: 196px;
+  padding: 12px;
+}
+
+.dg-mobile .dg-nav {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.dg-mobile-art {
+  height: 46px;
+  margin-top: 16px;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.dg-row2 {
+  left: 0;
+  top: 240px;
+}
+
+.dg-row2 .dg-frame {
+  width: 256px;
+  height: 200px;
+  padding: 20px 16px;
+}
+
+.dg-cards {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.dg-card {
+  flex: 1;
+  height: 90px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.dg-blank {
+  position: absolute;
+  left: 300px;
+  top: 300px;
+  width: 50px;
+  height: 50px;
+}
+
+.dg-window[data-layout='compact'] .dg-blank {
+  left: 98px;
+  top: 250px;
+  width: 120px;
+  height: 16px;
+}
+
+/* ---- Canvas overlays ---- */
+
+.dg-hover,
+.dg-select {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.dg-hover {
+  box-shadow: 0 0 0 1.5px var(--ss-accent);
+}
+
+.dg-select {
+  box-shadow: 0 0 0 1px var(--ss-accent);
+}
+
+.dg-hover[data-show],
+.dg-select[data-show] {
+  opacity: 1;
+}
+
+.dg-select i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--ss-accent);
+}
+
+.dg-select i[data-c='tl'] { left: 0; top: 0; }
+.dg-select i[data-c='tr'] { right: 0; top: 0; margin-right: -3px; }
+.dg-select i[data-c='bl'] { left: 0; bottom: 0; margin-bottom: -3px; }
+.dg-select i[data-c='br'] { right: 0; bottom: 0; margin-right: -3px; margin-bottom: -3px; }
+
+/* ---- Jon ---- */
+
+.dg-jon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.dg-jon-arrow {
+  position: absolute;
+  left: -1.5px;
+  top: -1.5px;
+  overflow: visible;
+}
+
+.dg-jon-arrow path {
+  fill: var(--ss-success);
+  stroke: #fff;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+
+.dg-jon-name {
+  position: absolute;
+  left: 12px;
+  top: 15px;
+  padding: 3px 7px;
+  border-radius: 4px 9px 9px 9px;
+  background: var(--ss-success);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* ---- Properties ---- */
+
+.dg-props-tabs {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 40px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.dg-zoom {
+  margin-left: auto;
+}
+
+.dg-props-body {
+  position: relative;
+}
+
+.dg-props-layer {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  top: 6px;
+  visibility: hidden;
+  transition: opacity 0.2s ease, top 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), visibility 0s 0.3s;
+}
+
+.dg-props-layer[data-show] {
+  opacity: 1;
+  top: 0;
+  visibility: visible;
+  transition: opacity 0.2s ease, top 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.dg-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px 14px;
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.dg-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 16px;
+}
+
+.dg-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ss-text-strong);
+}
+
+.dg-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dg-pair .dg-field {
+  flex: 1;
+}
+
+.dg-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 5px;
+  background: var(--ss-ink-1);
+  box-shadow: inset 0 0 0 1px transparent;
+  transition: box-shadow 0.15s ease;
+}
+
+.dg-field-wide {
+  flex: 1;
+  min-width: 0;
+  padding-left: 6px;
+}
+
+.dg-field[data-open] {
+  box-shadow: inset 0 0 0 1px var(--ss-accent);
+}
+
+.dg-swatch {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease;
+}
+
+.dg-swatch--page {
+  background: var(--ss-well);
+}
+
+.dg-hex {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--ss-text-strong);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* ---- Color picker ---- */
+
+.dg-picker {
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  --ss-popover-shadow: none;
+  filter: drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.3)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.12)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.08));
+}
+
+.dg-picker-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 38px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.dg-picker-x {
+  margin-left: auto;
+}
+
+.dg-picker-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.dg-sv {
+  position: relative;
+  height: 100px;
+  border-radius: 6px;
+  background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, var(--hue));
+}
+
+.dg-picker[data-layout='compact'] .dg-sv {
+  height: 76px;
+}
+
+.dg-sv-knob {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.dg-sliders {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dg-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.dg-hue,
+.dg-alpha {
+  position: relative;
+  height: 12px;
+  border-radius: 6px;
+}
+
+.dg-hue {
+  background: linear-gradient(to right, #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00);
+}
+
+.dg-alpha {
+  background:
+    linear-gradient(to right, transparent, var(--c)),
+    repeating-conic-gradient(#e6e6e6 0 25%, #fff 0 50%) 0 0 / 8px 8px;
+}
+
+.dg-hue-thumb {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.dg-picker-hex {
+  display: flex;
+  gap: 8px;
+}
+
+.dg-field-sm {
+  width: 52px;
+}
+
+.dg-field-grow {
+  flex: 1;
+}

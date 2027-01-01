@@ -1,0 +1,385 @@
+/* The bento scene: one features grid for the editable product. Metrics follow
+   the Stageshow `bento` gold example; colors come from the kit tokens so every
+   look restyles the tiles. One window, on the hero. */
+
+.bn .ss-stage {
+  overflow: hidden;
+  background: var(--ss-well);
+  font-family: var(--ss-font);
+}
+
+.bn-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px 32px 32px;
+  box-sizing: border-box;
+}
+
+.bn-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.bn-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ss-text);
+}
+
+.bn-headline {
+  margin: 0;
+  max-width: 640px;
+  font-size: 28px;
+  font-weight: 620;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ss-text-strong);
+}
+
+.bn-grid {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1.15fr) minmax(0, 1fr);
+  grid-template-areas:
+    'hero hero stat'
+    'design phone link';
+}
+
+.bn-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--ss-surface);
+  box-shadow: inset 0 0 0 1px var(--ss-line-faint);
+}
+
+.bn-tile--hero { grid-area: hero; }
+.bn-tile--stat { grid-area: stat; }
+.bn-tile--design { grid-area: design; }
+.bn-tile--phone { grid-area: phone; }
+.bn-tile--link { grid-area: link; }
+
+.bn-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 380px;
+  margin: 0;
+  padding: 22px 24px 0;
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -0.012em;
+  color: var(--ss-text);
+}
+
+.bn-copy b {
+  font-weight: 600;
+  color: var(--ss-text-strong);
+}
+
+.bn-tile--hero .bn-copy {
+  max-width: 460px;
+}
+
+/* ---- Hero window ---- */
+
+.bn-window {
+  position: absolute;
+  top: 78px;
+  left: 20px;
+  width: calc(100% - 40px);
+  height: 280px;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.bn-ledger {
+  padding: 6px 16px 0;
+}
+
+.bn-row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) 28px auto;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 10px;
+  margin: 0 -10px;
+  border-radius: 10px;
+}
+
+.bn-row + .bn-row {
+  box-shadow: inset 0 1px 0 var(--ss-line-faint);
+}
+
+.bn-row[data-real] {
+  background: var(--ss-accent-soft);
+  box-shadow: none;
+}
+
+.bn-row-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ss-text-strong);
+}
+
+.bn-status {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--ss-icon);
+}
+
+.bn-status[data-on] {
+  background: color-mix(in srgb, var(--ss-warning-text) 28%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--ss-warning-text);
+}
+
+.bn-who {
+  display: grid;
+  place-items: center;
+}
+
+.bn-unassigned {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.2px var(--ss-icon-faint);
+}
+
+.bn-pill {
+  justify-self: end;
+}
+
+/* ---- Stat ---- */
+
+.bn-tile--stat {
+  background: #121214;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.bn-stat {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 22px 24px 26px;
+  box-sizing: border-box;
+}
+
+.bn-stat-lead {
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: #f5f5f7;
+}
+
+.bn-stat-number {
+  display: block;
+  margin-top: auto;
+  font-size: 76px;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bn-stat-label {
+  max-width: 220px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 20px;
+  color: #a1a1a6;
+}
+
+/* ---- Design fill ---- */
+
+.bn-fill {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px 0;
+}
+
+.bn-cta {
+  display: grid;
+  place-items: center;
+  width: 132px;
+  height: 40px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.45s ease;
+}
+
+.bn-fill-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bn-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.45s ease;
+}
+
+.bn-hex {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ss-text-strong);
+}
+
+.bn-hue {
+  position: relative;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(to right, #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00);
+}
+
+.bn-hue-thumb {
+  position: absolute;
+  top: 50%;
+  left: 18%;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: left 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.bn-hue-thumb[data-on] {
+  left: 62%;
+}
+
+/* ---- Phone ---- */
+
+/* Phone children are laid out in screen points; the kit scales the screen
+   to the outer width. Sizes here match the swipe scene, not the tile. */
+.bn-phone-wrap {
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.bn-inbox {
+  padding: 62px 20px 0;
+  color: var(--ss-text-strong);
+  font-family: var(--ss-font);
+}
+
+.bn-inbox-title {
+  margin: 0 4px 14px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 41px;
+  letter-spacing: -0.02em;
+}
+
+.bn-mail {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  max-height: 88px;
+  padding: 14px 4px;
+  overflow: hidden;
+  border-bottom: 0.5px solid var(--ss-line);
+  transition:
+    transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1),
+    opacity 0.4s ease,
+    max-height 0.45s ease 0.35s,
+    padding 0.45s ease 0.35s;
+}
+
+.bn-mail[data-gone] {
+  transform: translateX(-120%);
+  opacity: 0;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-bottom-width: 0;
+}
+
+.bn-mail span {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bn-mail-from {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ss-text-strong);
+}
+
+.bn-mail-sub {
+  font-size: 15px;
+  color: var(--ss-text);
+}
+
+/* ---- Diagram ---- */
+
+.bn-graph {
+  position: relative;
+  height: calc(100% - 64px);
+  margin-top: 8px;
+}
+
+.bn-person {
+  position: absolute;
+  left: 24px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px 0 6px;
+  border-radius: 11px;
+  background: var(--ss-well);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ss-text-strong);
+}
+
+.bn-person:nth-child(1) { top: 8px; }
+.bn-person:nth-child(2) { top: 52px; }
+.bn-person:nth-child(3) { top: 96px; }
+
+.bn-task {
+  position: absolute;
+  right: 24px;
+  top: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--ss-well);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ss-text-strong);
+  transition: box-shadow 0.3s ease 0.7s;
+}
+
+.bn-task[data-on] {
+  box-shadow: 0 0 0 1.5px var(--ss-accent);
+}
+
+.bn-line--1 path { transition-delay: 0.09s; }
+.bn-line--2 path { transition-delay: 0.18s; }
